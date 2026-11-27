@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # seed output (contains local absolute paths)
-seed/products.ndjson
+seed/*.ndjson
 
 .vercel
 .env*

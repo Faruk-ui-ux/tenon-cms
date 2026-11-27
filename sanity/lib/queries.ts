@@ -41,3 +41,40 @@ export const PRODUCT_QUERY = `*[_type == "product" && slug.current == $slug][0] 
 }`;
 
 export const PRODUCT_SLUGS_QUERY = `*[_type == "product" && defined(slug.current)].slug.current`;
+
+export const SEARCH_QUERY = `*[_type == "product" && defined(slug.current) && (
+    name match $q || category match $q || tagline match $q || description match $q
+  )] | order(coalesce(sortOrder, 9999) asc, name asc) { ${CARD_FIELDS} }`;
+
+export type Item = { _key: string; title?: string; text?: string };
+
+export type HomePage = {
+  heroTitle?: string;
+  heroText?: string;
+  heroCta?: string;
+  heroImage?: SanityImage;
+  tiles?: (Item & { category?: string })[];
+  collectionTitle?: string;
+  collectionText?: string;
+  promises?: Item[];
+  promoBadge?: string;
+  promoEyebrow?: string;
+  promoTitle?: string;
+  promoText?: string;
+  promoButton?: string;
+  promoLink?: string;
+  promoImage?: SanityImage;
+  servicesEyebrow?: string;
+  servicesTitle?: string;
+  servicesText?: string;
+  services?: Item[];
+  reviewsEyebrow?: string;
+  reviewsTitle?: string;
+  reviews?: { _key: string; quote?: string; meta?: string }[];
+  workshopEyebrow?: string;
+  workshopTitle?: string;
+  workshopText?: string;
+  workshopImage?: SanityImage;
+};
+
+export const HOME_QUERY = `*[_type == "homePage" && _id == "homePage"][0]`;
